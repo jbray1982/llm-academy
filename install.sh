@@ -127,7 +127,7 @@ interactive_select() {
   reply="${reply//,/ }"
   for tok in $reply; do
     if [[ "$tok" =~ ^[0-9]+$ ]] && [ "$tok" -ge 1 ] && [ "$tok" -le "${#catalog[@]}" ]; then
-      add_selection "${catalog[$((tok-1))]#*:}"
+      add_selection "${catalog[$((10#$tok - 1))]#*:}"
     else
       add_selection "$tok"
     fi
