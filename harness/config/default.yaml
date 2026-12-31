@@ -20,14 +20,15 @@ stages:
 
   # ---------------------------------------------------------------------------
   # label-guard — Pure-check stage (no prompt, no LLM call).
-  # Defers issues labeled product-decision-review or planning without spending
-  # any LLM tokens. Zero-cost guard at the pipeline entrance.
+  # Defer if labels cannot be read or if they include product-decision-review
+  # or planning. Check both against the same successful lookup.
   # ---------------------------------------------------------------------------
   - name: label-guard
     verify:
       checks:
-        - "! gh issue view {item} --json labels --jq '.labels[].name' | grep -q 'product-decision-review'"
-        - "! gh issue view {item} --json labels --jq '.labels[].name' | grep -q 'planning'"
+        - >-
+          labels=$(gh issue view {item} --json labels --jq '.labels[].name') &&
+          [[ "$labels" != *product-decision-review* && "$labels" != *planning* ]]
     on_fail: defer
 
   # ---------------------------------------------------------------------------
