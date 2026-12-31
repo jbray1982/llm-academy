@@ -10,7 +10,7 @@
 # other. A case passes iff its function returns 0; anything it prints is shown
 # only on failure.
 #
-# Requires only bash + jq — the same floor as the harness itself. No bats or
+# Requires only bash, jq and mikefarah yq, like the harness itself. No bats or
 # other framework: consuming repos inherit harness/ wholesale via install.sh
 # and must be able to run these tests with nothing extra installed.
 #
